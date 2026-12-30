@@ -110,7 +110,8 @@ class TemporalShelf
             throw new \Exception("Unable to copy file '{$filename}' to '{$shelvedFilename}'.");
         }
 
-        return $shelvedFilename;
+        // Virtual filesystems such as vfsStream do not support realpath().
+        return realpath($shelvedFilename) ?: $shelvedFilename;
     }
 
     /**
@@ -131,7 +132,7 @@ class TemporalShelf
                 continue;
             }
 
-            $shelvedFiles[] = $file->getPathname();
+            $shelvedFiles[] = $file->getRealPath() ?: $file->getPathname();
         }
 
         switch ($sortOrder) {
